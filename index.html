@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent Loan Application</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9e9e9;font-family:Arial,sans-serif;color:#222}
+header{background:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 5px #ddd}
+.logo{font-size:25px;font-weight:bold;color:#5869bd}
+.logo span{color:#d64c60}
+main{max-width:680px;margin:100px auto 70px;padding:20px}
+.card{background:white;border-radius:15px;padding:30px;box-shadow:0 3px 8px #ccc}
+h1{text-align:center;font-size:27px}
+h2{font-size:21px}
+.subtitle{text-align:center;color:#888}
+label{display:block;margin:22px 0 8px;font-weight:bold}
+input,select,textarea{width:100%;padding:16px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:white}
+input[type=range]{padding:0;accent-color:#626bd0}
+button{border:0;border-radius:8px;padding:16px;width:100%;font-size:16px;font-weight:bold;cursor:pointer;margin-top:20px}
+.primary{background:linear-gradient(100deg,#596bd1,#a34fc0);color:white}
+.secondary{background:#e7e7e7;color:#444}
+.page{display:none}
+.page.active{display:block}
+.progress{display:flex;gap:10px;margin:35px 0}
+.progress i{height:5px;background:#ddd;flex:1;border-radius:5px}
+.progress i.done{background:#596bd1}
+.amount{display:flex;justify-content:space-between;color:#6574bd;font-weight:bold}
+.payment{padding:20px;background:#f6f7f9;border-radius:8px;margin-top:25px}
+.summary{background:#f7f8fa;padding:20px;border-radius:10px;margin-top:25px}
+.summary p{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:10px 0}
+.notice{background:#f1f4fa;padding:16px;border-radius:8px;color:#555;margin-top:20px}
+.status{text-align:center;padding:18px;border-radius:10px;background:#f3f5fa}
+.small{font-size:13px;color:#777;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Eco<span>Cash</span></div>
+ <div>☰</div>
+</header>
+<main>
+<div class="card">
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+<h1>Get Your Loan Approved Fast</h1>
+<p class="subtitle">Quick application · Flexible terms</p>
+<div class="payment">
+<h2>Loan Calculator</h2>
+<label>Loan Amount</label>
+<div class="amount"><span>$100</span><strong id="amountText">$5,000</strong></div>
+<input id="amount" type="range" min="100" max="5000" step="100" value="5000">
+<label>Loan Term</label>
+<div class="amount"><span>6 months</span><strong id="termText">12 months</strong></div>
+<input id="term" type="range" min="6" max="60" value="12">
+<div class="payment">
+Monthly estimate
+<h2 id="monthly">$450</h2>
+<p class="small">Illustrative estimate using 8% simple annual interest. Actual terms depend on the lender's written offer.</p>
+</div>
+</div>
+<button class="primary" onclick="go(2)">APPLY NOW</button>
+<p>⚡ Fast application</p>
+<p>💰 Transparent loan terms</p>
+<p>🔒 Secure application handling</p>
+<p class="small">Independent loan application service. Not an official EcoCash service. Loan approval is not guaranteed.</p>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+<h1>Loan Application</h1>
+<p class="subtitle">Step 1 of 3</p>
+<div class="progress"><i class="done"></i><i></i><i></i></div>
+<label>Loan Type</label>
+<select id="loanType"><option>Personal Loan</option><option>Business Loan</option><option>Education Loan</option><option>Emergency Loan</option></select>
+<label>Loan Amount ($)</label>
+<input id="loanAmount" type="number" min="100" max="5000" value="5000">
+<label>Loan Term</label>
+<select id="loanTerm">
+<option>6 Months</option><option selected>12 Months</option><option>18 Months</option><option>24 Months</option><option>36 Months</option><option>48 Months</option><option>60 Months</option>
+</select>
+<label>Purpose of Loan</label>
+<textarea id="purpose" rows="3" placeholder="What will you use the loan for?"></textarea>
+<button class="primary" onclick="go(3)">NEXT STEP</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+<h1>Personal Information</h1>
+<p class="subtitle">Step 2 of 3</p>
+<div class="progress"><i class="done"></i><i class="done"></i><i></i></div>
+<label>First Name</label><input id="first" placeholder="First name">
+<label>Last Name</label><input id="last" placeholder="Last name">
+<label>Email Address</label><input id="email" type="email" placeholder="name@example.com">
+<label>Country Code</label>
+<select id="country"><option value="+263">Zimbabwe (+263)</option><option value="+254">Kenya (+254)</option><option value="+27">South Africa (+27)</option><option value="+260">Zambia (+260)</option><option value="+255">Tanzania (+255)</option></select>
+<label>Phone Number</label><input id="phone" type="tel" placeholder="Phone number">
+<button class="secondary" onclick="go(2)">PREVIOUS</button>
+<button class="primary" onclick="go(4)">NEXT STEP</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+<h1>Employment Information</h1>
+<p class="subtitle">Step 3 of 3</p>
+<div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i></div>
+<label>Employment Status</label>
+<select id="employment"><option>Employed</option><option>Self-employed</option><option>Business owner</option><option>Unemployed</option><option>Student</option></select>
+<label>Annual Income ($)</label>
+<input id="income" type="number" min="0" placeholder="Annual income">
+<div class="summary">
+<h2>Application Summary</h2>
+<p>Loan amount <strong id="sumAmount">$5,000</strong></p>
+<p>Loan term <strong id="sumTerm">12 Months</strong></p>
+<p>Loan purpose <strong id="sumPurpose">Not entered</strong></p>
+<p>Applicant <strong id="sumName">Not entered</strong></p>
+</div>
+<button class="secondary" onclick="go(3)">PREVIOUS</button>
+<button class="primary" onclick="submitApplication()">SUBMIT APPLICATION</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+<h1>Application Received</h1>
+<div class="status">
+<h1 style="color:#13a77c">✓</h1>
+<h2>Thank you for applying</h2>
+<p>Your application has been received for review.</p>
+</div>
+<p>Registered phone number:</p>
+<strong id="registeredPhone"></strong>
+<div class="notice">Your application is not yet approved. No wallet PIN, password or SMS code is needed.</div>
+<button class="primary" onclick="go(6)">CONTINUE</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p6">
+<h1>Application Tracking</h1>
+<p class="subtitle">Enter the four-digit tracking number issued to you by the loan operator.</p>
+<label>Four-digit tracking number</label>
+<input id="tracking" inputmode="numeric" maxlength="4" placeholder="e.g. 2020">
+<button class="primary" onclick="trackingSubmit()">SUBMIT</button>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="p7">
+<h1>Application Review</h1>
+<div class="status">
+<h2 id="reviewTitle">Awaiting administrator review</h2>
+<p id="reviewMessage">Your application is pending. The operator will notify you when a decision is made.</p>
+</div>
+<p class="small">This page displays the actual review status when the secure administrator service is connected. This prototype does not issue approvals.</p>
+<button class="primary" onclick="go(8)">CONTINUE TO REFERENCE</button>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page" id="p8">
+<h1>Reference Code</h1>
+<p class="subtitle">Enter the genuine application reference issued by the loan operator.</p>
+<label>Application reference code</label>
+<input id="reference" placeholder="Enter reference code">
+<button class="primary" onclick="referenceSubmit()">SUBMIT</button>
+<p id="referenceMessage" class="notice" hidden></p>
+</section>
+
+<!-- PAGE 9 -->
+<section class="page" id="p9">
+<h1>Application Status</h1>
+<div class="status">
+<h2 id="finalStatus">Pending review</h2>
+<p id="finalMessage">Your application is awaiting an administrator's decision.</p>
+</div>
+<p>Requested loan amount: <strong id="finalAmount">$5,000</strong></p>
+<p>Security deposit: <strong>$0 (0%)</strong></p>
+<p class="small">A countdown will only be shown after a genuine approval and only if a real next step has been confirmed. This page does not guarantee disbursement.</p>
+<div id="countdown"></div>
+<button class="secondary" onclick="go(1)">RETURN HOME</button>
+</section>
+
+</div>
+</main>
+
+<script>
+let current=1;
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ current=n;
+ window.scrollTo(0,0);
+ if(n===4) updateSummary();
+}
+const amount=document.getElementById('amount');
+const term=document.getElementById('term');
+function calculate(){
+ let a=Number(amount.value),t=Number(term.value);
+ document.getElementById('amountText').textContent='$'+a.toLocaleString();
+ document.getElementById('termText').textContent=t+' months';
+ document.getElementById('monthly').textContent='$'+Math.round(a*(1+0.08*t/12)/t).toLocaleString();
+}
+amount.oninput=calculate;term.oninput=calculate;calculate();
+
+function updateSummary(){
+ let a=Number(document.getElementById('loanAmount').value)||0;
+ document.getElementById('sumAmount').textContent='$'+a.toLocaleString();
+ document.getElementById('sumTerm').textContent=document.getElementById('loanTerm').value;
+ document.getElementById('sumPurpose').textContent=document.getElementById('purpose').value||'Not entered';
+ document.getElementById('sumName').textContent=(document.getElementById('first').value+' '+document.getElementById('last').value).trim()||'Not entered';
+}
+function submitApplication(){
+ let required=['first','last','email','phone','purpose','income'];
+ for(let id of required){
+  let el=document.getElementById(id);
+  if(!el.value.trim()){alert('Please complete: '+id);el.focus();return;}
+ }
+ if(Number(document.getElementById('loanAmount').value)<100||Number(document.getElementById('loanAmount').value)>5000){alert('Loan amount must be between $100 and $5,000.');return;}
+ document.getElementById('registeredPhone').textContent=document.getElementById('country').value+' '+document.getElementById('phone').value;
+ document.getElementById('finalAmount').textContent='$'+Number(document.getElementById('loanAmount').value).toLocaleString();
+ go(5);
+}
+function trackingSubmit(){
+ let v=document.getElementById('tracking').value.trim();
+ if(!/^\d{4}$/.test(v)){alert('Enter exactly four digits.');return;}
+ go(7);
+}
+function referenceSubmit(){
+ let v=document.getElementById('reference').value.trim();
+ if(!v){alert('Enter the reference code issued by the loan operator.');return;}
+ document.getElementById('referenceMessage').hidden=false;
+ document.getElementById('referenceMessage').textContent='Reference submitted for verification. Approval is pending.';
+ go(9);
+}
+</script>
+</body>
+</html>
